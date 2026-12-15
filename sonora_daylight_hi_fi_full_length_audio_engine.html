@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SONORA // DAYLIGHT HI-FI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            alabaster: '#F5F2EB',
+            sand: '#EAE5D9',
+            ivory: '#FFFFFF',
+            offwhite: '#FAF8F5',
+            vermilion: {
+              DEFAULT: '#F04422',
+              hover: '#D63616',
+              tint: '#FFF0EC',
+            },
+            cobalt: {
+              DEFAULT: '#1E40AF',
+              tint: '#EFF6FF',
+            },
+            ink: '#18181B',
+            slatewarm: '#57534E',
+            stonemuted: '#78716C',
+          },
+          boxShadow: {
+            'studio': '4px 4px 0px #18181B',
+            'studio-sm': '2px 2px 0px #18181B',
+            'studio-lg': '6px 6px 0px #18181B',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: #18181B transparent;
+    }
+    *::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    *::-webkit-scrollbar-thumb {
+      background: #18181B;
+      border-radius: 9999px;
+    }
+
+    body {
+      background-color: #F5F2EB;
+      color: #18181B;
+      background-image: radial-gradient(#D6D0C4 1px, transparent 1px);
+      background-size: 18px 18px;
+      overflow-x: hidden;
+    }
+
+    .studio-card {
+      background: #FFFFFF;
+      border: 2px solid #18181B;
+      box-shadow: 4px 4px 0px #18181B;
+    }
+
+    .studio-subcard {
+      background: #FAF8F5;
+      border: 2px solid #18181B;
+    }
+
+    .tactile-btn {
+      border: 2px solid #18181B;
+      box-shadow: 2px 2px 0px #18181B;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+    }
+    .tactile-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px #18181B;
+    }
+    .tactile-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px #18181B;
+    }
+
+    /* Tactile Range Sliders */
+    input[type="range"].sonora-range {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].sonora-range::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #EAE5D9;
+      border: 2px solid #18181B;
+    }
+    input[type="range"].sonora-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 18px;
+      width: 18px;
+      border-radius: 50%;
+      background: #F04422;
+      border: 2px solid #18181B;
+      margin-top: -7px;
+      box-shadow: 1px 1px 0px #18181B;
+      transition: transform 0.12s ease;
+    }
+    input[type="range"].sonora-range:hover::-webkit-slider-thumb {
+      transform: scale(1.15);
+    }
+
+    /* 5-Band EQ Vertical Faders */
+    .eq-slot {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .eq-slot::before {
+      content: '';
+      position: absolute;
+      width: 3px;
+      height: 114px;
+      background: #18181B;
+      border-radius: 9999px;
+      pointer-events: none;
+    }
+    input[type="range"].eq-fader {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 124px;
+      height: 10px;
+      background: transparent;
+      transform: rotate(-90deg);
+      cursor: pointer;
+      z-index: 2;
+    }
+    input[type="range"].eq-fader::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 16px;
+      border-radius: 4px;
+      background: #F04422;
+      border: 2px solid #18181B;
+      box-shadow: 1px 1px 0px #18181B;
+    }
+    input[type="range"].eq-fader.preamp::-webkit-slider-thumb {
+      background: #1E40AF;
+    }
+
+    /* Vinyl Turntable Rotation */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinVinyl 14s linear infinite;
+    }
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    /* Equalizer Bars Animation */
+    @keyframes eqPulse {
+      0%, 100% { height: 24%; }
+      50% { height: 96%; }
+    }
+    .eq-bar-1 { animation: eqPulse 0.6s ease-in-out infinite; }
+    .eq-bar-2 { animation: eqPulse 0.45s ease-in-out infinite 0.15s; }
+    .eq-bar-3 { animation: eqPulse 0.75s ease-in-out infinite 0.25s; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-vermilion selection:text-white">
+
+  <!-- Fallback HTML5 Audio Element (Custom Proxy & Network Backup) -->
+  <audio id="html5-audio" preload="none"></audio>
+
+  <!-- Lightweight Viewport-Layer Headless YouTube Audio Engine (Prevents Chromium Visibility Throttling) -->
+  <div id="yt-headless-anchor" aria-hidden="true" style="position:fixed;bottom:92px;right:12px;width:200px;height:112px;opacity:0.015;pointer-events:none;z-index:1;overflow:hidden;">
+    <div id="yt-headless-player"></div>
+    <div id="yt-scanner-player" style="width:1px;height:1px;overflow:hidden;"></div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-3 sm:px-0"></div>
+
+  <!-- TOP STUDIO HEADER & REAL-TIME SEARCH BAR WITH LIVE AUTOCOMPLETE -->
+  <header class="sticky top-0 z-30 bg-ivory border-b-2 border-ink px-4 sm:px-6 py-3">
+    <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+
+      <!-- Brand Logo -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-vermilion text-white border-2 border-ink shadow-studio-sm flex items-center justify-center font-display font-bold text-lg tracking-tight">
+            S//
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-lg tracking-tight text-ink leading-none">SONORA</span>
+              <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-md bg-vermilion-tint text-vermilion border border-ink">DAYLIGHT HI-FI</span>
+            </div>
+            <p class="text-[11px] font-mono text-slatewarm mt-0.5">AD-FREE FULL-LENGTH AUDIO PLAYER</p>
+          </div>
+        </div>
+
+        <!-- Mobile View Switcher -->
+        <div class="flex md:hidden items-center gap-1.5">
+          <button type="button" onclick="switchStudioTab('search')" class="mob-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-ink text-white border border-ink" data-tab="search">Cari</button>
+          <button type="button" onclick="switchStudioTab('eq')" class="mob-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-offwhite text-ink border border-ink" data-tab="eq">5-Band EQ</button>
+          <button type="button" onclick="openNodesModal()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-cobalt-tint text-cobalt border border-ink">API</button>
+        </div>
+      </div>
+
+      <!-- Unified Real-Time Search Bar + Live YouTube Autocomplete Dropdown -->
+      <div class="relative flex-1 max-w-2xl" id="search-wrapper">
+        <form onsubmit="handleSearchSubmit(event)" class="flex items-center gap-2">
+          <div class="relative flex-1 flex items-center">
+            <svg class="w-4 h-4 text-ink absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            <input type="text" id="search-input" autocomplete="off"
+                   oninput="handleAutocompleteInput(this.value)"
+                   onfocus="handleSearchFocus()"
+                   placeholder="Cari judul lagu, nama artis, atau tempel link YouTube..."
+                   class="w-full bg-offwhite focus:bg-white border-2 border-ink rounded-xl pl-10 pr-16 py-2.5 text-sm font-medium text-ink placeholder-stonemuted outline-none shadow-studio-sm focus:shadow-studio transition-all" />
+            <button type="button" id="clear-input-btn" onclick="clearSearchInput()" class="hidden absolute right-3 text-[11px] font-mono font-bold text-ink hover:text-vermilion px-1.5 py-0.5 rounded bg-sand border border-ink">
+              HAPUS
+            </button>
+          </div>
+          <button type="submit" id="search-btn"
+                  class="tactile-btn px-4 sm:px-5 py-2.5 rounded-xl bg-vermilion hover:bg-vermilion-hover text-white font-bold text-sm flex items-center gap-2 shrink-0">
+            <span>Cari</span>
+          </button>
+        </form>
+
+        <!-- Live YouTube Suggest Autocomplete Dropdown -->
+        <div id="autocomplete-dropdown" class="hidden absolute left-0 right-0 mt-2 bg-ivory border-2 border-ink rounded-xl shadow-studio-lg overflow-hidden z-50">
+          <div class="px-3 py-1.5 bg-sand border-b-2 border-ink flex items-center justify-between text-[10px] font-mono font-bold text-ink">
+            <span>SARAN PENCARIAN REAL-TIME</span>
+            <button type="button" onclick="hideAutocomplete()" class="hover:text-vermilion">TUTUP [ESC]</button>
+          </div>
+          <div id="autocomplete-list" class="divide-y divide-stone-200 max-h-64 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- Right Studio Hardware Controls -->
+      <div class="hidden md:flex items-center gap-2">
+        <div class="px-3 py-2 rounded-xl bg-offwhite border-2 border-ink flex items-center gap-2 text-xs font-mono font-bold">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-ink animate-pulse"></span>
+          <span>FULL AUDIO LIVE</span>
+        </div>
+        <button type="button" onclick="openNodesModal()" class="tactile-btn px-3.5 py-2 rounded-xl bg-cobalt-tint hover:bg-cobalt text-cobalt hover:text-white text-xs font-bold flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>API / Nodes</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN 12-COLUMN STUDIO WORKSPACE -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 pt-5 pb-36 lg:pb-32 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- LEFT / CENTER-LEFT: REAL-TIME SEARCH DISCOVERY & 5-BAND DSP EQUALIZER (7 COLS) -->
+    <section class="lg:col-span-7 flex flex-col gap-5">
+
+      <!-- Quick Artist & Genre Chips -->
+      <div class="studio-card rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-ink">PENCARIAN CEPAT ARTIS &amp; GENRE</span>
+          <label class="text-[11px] font-mono font-bold text-cobalt hover:underline cursor-pointer flex items-center gap-1">
+            <span>+ Muat File Audio Lokal</span>
+            <input type="file" id="local-audio-input" accept="audio/*" multiple class="hidden" />
+          </label>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="triggerQuickSearch('Juicy Luicy')" class="tactile-btn px-3 py-1.5 rounded-xl bg-offwhite hover:bg-vermilion hover:text-white text-xs font-bold text-ink">Juicy Luicy</button>
+          <button type="button" onclick="triggerQuickSearch('Bernadya')" class="tactile-btn px-3 py-1.5 rounded-xl bg-offwhite hover:bg-vermilion hover:text-white text-xs font-bold text-ink">Bernadya</button>
+          <button type="button" onclick="triggerQuickSearch('Tulus')" class="tactile-btn px-3 py-1.5 rounded-xl bg-offwhite hover:bg-vermilion hover:text-white text-xs font-bold text-ink">Tulus</button>
+          <button type="button" onclick="triggerQuickSearch('NIKI')" class="tactile-btn px-3 py-1.5 rounded-xl bg-offwhite hover:bg-vermilion hover:text-white text-xs font-bold text-ink">NIKI</button>
+          <button type="button" onclick="triggerQuickSearch('Hindia')" class="tactile-btn px-3 py-1.5 rounded-xl bg-offwhite hover:bg-vermilion hover:text-white text-xs font-bold text-ink">Hindia</button>
+          <button type="button" onclick="triggerQuickSearch('YOASOBI')" class="tactile-btn px-3 py-1.5 rounded-xl bg-offwhite hover:bg-vermilion hover:text-white text-xs font-bold text-ink">YOASOBI</button>
+          <button type="button" onclick="triggerQuickSearch('Daft Punk')" class="tactile-btn px-3 py-1.5 rounded-xl bg-offwhite hover:bg-vermilion hover:text-white text-xs font-bold text-ink">Daft Punk</button>
+          <button type="button" onclick="triggerQuickSearch('Lofi Study')" class="tactile-btn px-3 py-1.5 rounded-xl bg-offwhite hover:bg-vermilion hover:text-white text-xs font-bold text-ink">Lofi Study</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: REAL-TIME SEARCH RESULTS PANEL -->
+      <div id="panel-search" class="studio-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-ink">
+          <div>
+            <span class="text-[11px] font-mono font-bold uppercase text-vermilion">HASIL PENCARIAN REAL-TIME</span>
+            <h2 id="results-heading" class="font-display font-bold text-lg sm:text-xl text-ink">Memuat Katalog Real-Time...</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="results-source-badge" class="px-2.5 py-1 rounded-lg bg-sand border border-ink text-[11px] font-mono font-bold text-ink">
+              STANDBY
+            </span>
+            <button type="button" onclick="switchStudioTab('eq')" class="hidden md:inline-flex tactile-btn px-3 py-1.5 rounded-xl bg-offwhite hover:bg-ink hover:text-white text-xs font-bold">
+              5-Band EQ
+            </button>
+          </div>
+        </div>
+
+        <!-- Real-Time Search Progress Banner -->
+        <div id="search-progress-banner" class="hidden my-3 p-3 rounded-xl bg-vermilion-tint border-2 border-ink flex items-center justify-between text-xs font-bold text-ink">
+          <div class="flex items-center gap-2.5">
+            <span class="w-4 h-4 border-2 border-vermilion border-t-transparent rounded-full animate-spin"></span>
+            <span id="search-progress-text">Mencari katalog lagu secara real-time...</span>
+          </div>
+          <span class="font-mono text-[11px] text-vermilion">LIVE</span>
+        </div>
+
+        <!-- Real-Time Search Results Grid -->
+        <div id="search-results-grid" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[540px] overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- TAB 2: 5-BAND WEB AUDIO DSP EQUALIZER PANEL -->
+      <div id="panel-eq" class="hidden studio-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-ink">
+          <div>
+            <span class="text-[11px] font-mono font-bold uppercase text-cobalt">WEB AUDIO API BIQUAD DSP (FILE LOKAL)</span>
+            <h2 class="font-display font-bold text-lg sm:text-xl text-ink">5-Band Studio Equalizer</h2>
+          </div>
+          <button type="button" onclick="switchStudioTab('search')" class="tactile-btn px-3 py-1.5 rounded-xl bg-ink text-white text-xs font-bold">
+            Kembali ke Pencarian
+          </button>
+        </div>
+
+        <!-- EQ Presets -->
+        <div class="flex flex-wrap gap-2 my-4">
+          <button type="button" onclick="applyEqPreset('flat')" class="eq-preset-btn tactile-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-ink text-white" data-preset="flat">Flat Studio</button>
+          <button type="button" onclick="applyEqPreset('bass')" class="eq-preset-btn tactile-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-offwhite text-ink" data-preset="bass">Warm Bass</button>
+          <button type="button" onclick="applyEqPreset('vocal')" class="eq-preset-btn tactile-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-offwhite text-ink" data-preset="vocal">Vocal Clarity</button>
+          <button type="button" onclick="applyEqPreset('pop')" class="eq-preset-btn tactile-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-offwhite text-ink" data-preset="pop">Bright Pop</button>
+          <button type="button" onclick="applyEqPreset('lofi')" class="eq-preset-btn tactile-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-offwhite text-ink" data-preset="lofi">Tape Warmth</button>
+        </div>
+
+        <!-- Tactile Vertical Faders -->
+        <div class="grid grid-cols-6 gap-2 sm:gap-4 studio-subcard rounded-2xl p-4 text-center">
+          <div class="flex flex-col items-center border-r-2 border-ink pr-2">
+            <span id="preamp-val" class="text-[11px] font-mono font-bold text-cobalt mb-2">0 dB</span>
+            <div class="eq-slot">
+              <input type="range" min="-12" max="12" step="0.5" value="0" oninput="setPreamp(this.value)" id="slider-preamp" class="eq-fader preamp" />
+            </div>
+            <span class="text-[11px] font-mono font-bold text-cobalt mt-2">PREAMP</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <span id="eq-val-0" class="text-[11px] font-mono font-bold text-vermilion mb-2">0 dB</span>
+            <div class="eq-slot">
+              <input type="range" min="-12" max="12" step="0.5" value="0" oninput="setEqBand(0, this.value)" id="slider-band-0" class="eq-fader" />
+            </div>
+            <span class="text-[11px] font-mono font-bold text-ink mt-2">60Hz</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <span id="eq-val-1" class="text-[11px] font-mono font-bold text-vermilion mb-2">0 dB</span>
+            <div class="eq-slot">
+              <input type="range" min="-12" max="12" step="0.5" value="0" oninput="setEqBand(1, this.value)" id="slider-band-1" class="eq-fader" />
+            </div>
+            <span class="text-[11px] font-mono font-bold text-ink mt-2">230Hz</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <span id="eq-val-2" class="text-[11px] font-mono font-bold text-vermilion mb-2">0 dB</span>
+            <div class="eq-slot">
+              <input type="range" min="-12" max="12" step="0.5" value="0" oninput="setEqBand(2, this.value)" id="slider-band-2" class="eq-fader" />
+            </div>
+            <span class="text-[11px] font-mono font-bold text-ink mt-2">910Hz</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <span id="eq-val-3" class="text-[11px] font-mono font-bold text-vermilion mb-2">0 dB</span>
+            <div class="eq-slot">
+              <input type="range" min="-12" max="12" step="0.5" value="0" oninput="setEqBand(3, this.value)" id="slider-band-3" class="eq-fader" />
+            </div>
+            <span class="text-[11px] font-mono font-bold text-ink mt-2">3.6kHz</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <span id="eq-val-4" class="text-[11px] font-mono font-bold text-vermilion mb-2">0 dB</span>
+            <div class="eq-slot">
+              <input type="range" min="-12" max="12" step="0.5" value="0" oninput="setEqBand(4, this.value)" id="slider-band-4" class="eq-fader" />
+            </div>
+            <span class="text-[11px] font-mono font-bold text-ink mt-2">14kHz</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT: AUDIO STREAM DECK & INTERACTIVE QUEUE (5 COLS) -->
+    <aside class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- NOW PLAYING TURNTABLE & AUDIO STREAM ENGINE DECK -->
+      <div class="studio-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-ink">
+          <div class="flex items-center gap-2">
+            <span id="active-engine-pill" class="px-2.5 py-1 rounded-lg bg-vermilion-tint border border-ink text-[10px] font-mono font-bold text-vermilion">
+              FULL AUDIO READY
+            </span>
+          </div>
+          <button type="button" onclick="switchAudioStreamSource()" id="switch-stream-btn" class="tactile-btn px-3 py-1 rounded-lg bg-offwhite hover:bg-ink hover:text-white text-xs font-bold">
+            Ganti Versi Audio
+          </button>
+        </div>
+
+        <!-- Turntable & Active Track Info -->
+        <div class="mt-4 flex items-center gap-4">
+          <div class="relative p-2 rounded-full bg-sand border-2 border-ink shrink-0">
+            <div id="vinyl-disc" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1.5 bg-ink border-2 border-ink vinyl-spin vinyl-paused relative flex items-center justify-center">
+              <img id="deck-artwork"
+                   src="https://placehold.co/300x300/F5F2EB/18181B?text=SONORA"
+                   onerror="this.src='https://placehold.co/300x300/F5F2EB/18181B?text=SONORA'"
+                   alt="Cover"
+                   class="w-full h-full object-cover rounded-full" />
+              <div class="absolute w-6 h-6 rounded-full bg-alabaster border-2 border-ink flex items-center justify-center">
+                <div class="w-2 h-2 rounded-full bg-vermilion"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="min-w-0 flex-1">
+            <h3 id="deck-title" class="font-display font-bold text-base sm:text-lg text-ink leading-snug line-clamp-2">Pilih lagu untuk mulai memutar</h3>
+            <p id="deck-artist" class="text-xs sm:text-sm font-medium text-slatewarm truncate mt-1">SONORA Full-Length Audio Engine</p>
+            <p id="deck-album" class="text-[11px] font-mono text-stonemuted truncate mt-0.5">Ad-Free Audio-Only Player</p>
+          </div>
+        </div>
+
+        <!-- Stream Status Bar -->
+        <div id="stream-status-bar" class="mt-4 p-2.5 rounded-xl bg-offwhite border-2 border-ink flex items-center justify-between gap-2 text-[11px]">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="stream-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-ink shrink-0"></span>
+            <span id="stream-status-text" class="font-mono font-bold text-ink truncate">Audio-Only Mode Aktif (Lagu Penuh &amp; Bebas Iklan)</span>
+          </div>
+          <span id="stream-quality-tag" class="font-mono font-bold text-cobalt shrink-0">HI-FI</span>
+        </div>
+
+        <!-- Real-Time Frequency Spectrum Canvas -->
+        <div class="mt-4 studio-subcard rounded-xl p-2.5">
+          <div class="flex items-center justify-between text-[10px] font-mono font-bold text-ink mb-1 px-1">
+            <span>FREQUENCY SPECTRUM</span>
+            <span class="text-vermilion">LIVE ANALYZER</span>
+          </div>
+          <div class="w-full h-16 relative">
+            <canvas id="spectrum-canvas" class="w-full h-full block rounded"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE QUEUE PANEL -->
+      <div class="studio-card rounded-2xl p-4 sm:p-5 flex flex-col max-h-[370px]">
+        <div class="flex items-center justify-between pb-3 border-b-2 border-ink">
+          <div class="flex items-center gap-2">
+            <h3 class="font-display font-bold text-base text-ink">Antrean Putar</h3>
+            <span id="queue-badge" class="px-2 py-0.5 rounded-md bg-vermilion text-white border border-ink text-[11px] font-mono font-bold">0</span>
+          </div>
+          <button type="button" onclick="clearQueue()" class="tactile-btn px-2.5 py-1 rounded-lg bg-offwhite hover:bg-vermilion hover:text-white text-[11px] font-bold">
+            Kosongkan
+          </button>
+        </div>
+
+        <div id="queue-list" class="mt-3 flex-1 overflow-y-auto space-y-2 pr-1">
+          <div class="py-8 text-center text-xs text-slatewarm font-medium">
+            Antrean masih kosong. Klik salah satu lagu hasil pencarian untuk memutar atau menambahkannya ke antrean.
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- FIXED BOTTOM TACTILE TRANSPORT BAR -->
+  <footer class="fixed bottom-0 left-0 right-0 z-40 bg-ivory border-t-2 border-ink px-3 sm:px-6 py-2.5 shadow-[0_-4px_0px_#18181B]">
+    <div class="max-w-[1600px] mx-auto flex flex-col gap-2">
+
+      <!-- Progress Seek Bar -->
+      <div class="flex items-center gap-2.5">
+        <span id="time-current" class="text-[11px] font-mono font-bold text-ink w-10 text-right shrink-0">0:00</span>
+        <input type="range" id="seek-bar" min="0" max="100" step="0.1" value="0"
+               onmousedown="beginSeek()" ontouchstart="beginSeek()"
+               onchange="commitSeek(this.value)"
+               class="sonora-range flex-1" />
+        <span id="time-duration" class="text-[11px] font-mono font-bold text-stonemuted w-10 shrink-0">--:--</span>
+      </div>
+
+      <!-- Main Transport Controls -->
+      <div class="flex items-center justify-between gap-3">
+
+        <!-- Mini Track Info -->
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+          <img id="bar-artwork"
+               src="https://placehold.co/120x120/F5F2EB/18181B?text=S//"
+               onerror="this.src='https://placehold.co/120x120/F5F2EB/18181B?text=S//'"
+               alt="Track"
+               class="w-10 h-10 rounded-xl border-2 border-ink object-cover shrink-0 bg-sand" />
+          <div class="min-w-0">
+            <p id="bar-title" class="text-xs sm:text-sm font-bold text-ink truncate">Belum ada lagu diputar</p>
+            <p id="bar-artist" class="text-[11px] text-slatewarm truncate">Cari lagu untuk mulai memutar</p>
+          </div>
+        </div>
+
+        <!-- Center Playback Buttons -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button type="button" id="shuffle-btn" onclick="toggleShuffle()" title="Acak Antrean"
+                  class="p-2 rounded-xl border-2 border-ink bg-offwhite text-stonemuted hover:text-ink transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+            </svg>
+          </button>
+
+          <button type="button" onclick="playPrevious()" title="Sebelumnya"
+                  class="tactile-btn p-2 sm:p-2.5 rounded-xl bg-offwhite hover:bg-sand text-ink">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+            </svg>
+          </button>
+
+          <button type="button" onclick="togglePlayPause()" title="Putar / Jeda"
+                  class="tactile-btn w-11 h-11 rounded-2xl bg-vermilion hover:bg-vermilion-hover text-white flex items-center justify-center">
+            <svg id="play-svg" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg id="pause-svg" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+            </svg>
+          </button>
+
+          <button type="button" onclick="playNext()" title="Berikutnya"
+                  class="tactile-btn p-2 sm:p-2.5 rounded-xl bg-offwhite hover:bg-sand text-ink">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+            </svg>
+          </button>
+
+          <button type="button" id="repeat-btn" onclick="cycleRepeat()" title="Ulangi"
+                  class="relative p-2 rounded-xl border-2 border-ink bg-offwhite text-stonemuted hover:text-ink transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3" />
+            </svg>
+            <span id="repeat-one-badge" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-vermilion text-white border border-ink text-[9px] font-mono font-bold flex items-center justify-center">1</span>
+          </button>
+        </div>
+
+        <!-- Right Speed & Volume -->
+        <div class="hidden sm:flex items-center justify-end gap-2.5 flex-1">
+          <button type="button" id="speed-btn" onclick="cycleSpeed()" title="Kecepatan Putar"
+                  class="tactile-btn px-2.5 py-1.5 rounded-xl bg-offwhite hover:bg-sand text-xs font-mono font-bold text-ink">
+            1.0x
+          </button>
+
+          <button type="button" onclick="toggleMute()" title="Bisu / Suara"
+                  class="p-2 rounded-xl border-2 border-ink bg-offwhite hover:bg-sand text-ink">
+            <svg id="vol-on-svg" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+            </svg>
+            <svg id="vol-off-svg" class="w-4 h-4 hidden text-vermilion" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+            </svg>
+          </button>
+
+          <input type="range" min="0" max="100" value="85" oninput="setVolume(this.value)"
+                 class="sonora-range w-24" />
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- API & CUSTOM STREAM PROXY MODAL -->
+  <div id="nodes-modal" class="hidden fixed inset-0 z-50 bg-ink/50 flex items-center justify-center p-4">
+    <div class="studio-card rounded-2xl max-w-md w-full p-5">
+      <div class="flex items-center justify-between pb-3 border-b-2 border-ink">
+        <div>
+          <span class="text-[10px] font-mono font-bold uppercase text-cobalt">KONFIGURASI ENGINE</span>
+          <h3 class="font-display font-bold text-lg text-ink">API Key &amp; Custom Stream Node</h3>
+        </div>
+        <button type="button" onclick="closeNodesModal()" class="tactile-btn px-2.5 py-1 rounded-lg bg-offwhite text-xs font-bold">TUTUP</button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-ink mb-1">YouTube Data API v3 Key (Opsional)</label>
+          <input type="password" id="yt-api-key-input" placeholder="AIzaSy..."
+                 class="w-full bg-offwhite border-2 border-ink rounded-xl px-3 py-2 text-xs font-mono text-ink outline-none focus:bg-white" />
+          <p class="text-[11px] text-slatewarm mt-1">Opsional. Tanpa API key, pencarian &amp; pemutaran lagu penuh tetap berjalan otomatis.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-ink mb-1">Custom Direct Audio Stream Endpoint (Opsional)</label>
+          <input type="text" id="custom-proxy-input" placeholder="https://server-anda.com/stream?v={id}"
+                 class="w-full bg-offwhite border-2 border-ink rounded-xl px-3 py-2 text-xs font-mono text-ink outline-none focus:bg-white" />
+          <p class="text-[11px] text-slatewarm mt-1">Gunakan placeholder <code class="font-mono font-bold text-vermilion">{id}</code> untuk Video ID YouTube jika Anda memiliki server proxy audio pribadi.</p>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-3 border-t-2 border-ink flex items-center justify-between gap-2">
+        <button type="button" onclick="resetNodesConfig()" class="tactile-btn px-3 py-2 rounded-xl bg-offwhite text-xs font-bold text-ink">Reset Default</button>
+        <button type="button" onclick="saveNodesConfig()" class="tactile-btn px-4 py-2 rounded-xl bg-vermilion text-white text-xs font-bold">Simpan Pengaturan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       APPLICATION STATE & WEB AUDIO DSP REFERENCES
+       ========================================================================== */
+    const state = {
+      searchResults: [],
+      queue: [],
+      currentIndex: -1,
+      isPlaying: false,
+      isShuffle: false,
+      repeatMode: 'off',
+      playbackSpeed: 1.0,
+      volume: 85,
+      isMuted: false,
+      isSeeking: false,
+      activeEngine: 'none',
+      activeStreamType: 'none',
+      activeSearchSeq: 0,
+      activePlaybackSeq: 0,
+      isResolvingPlayback: false,
+      resolvedCache: new Map(),
+      ytApiKey: '',
+      customProxyUrl: '',
+      preampGain: 0,
+      eqGains: [0, 0, 0, 0, 0]
+    };
+
+    // Web Audio API DSP Nodes (for Local Hi-Fi Audio)
+    let audioCtx = null;
+    let localAudioEl = null;
+    let localMediaSource = null;
+    let preampNode = null;
+    let eqFilters = [];
+    let analyserNode = null;
+
+    // Single Lightweight Headless YouTube Audio-Only Player + Mutex-Locked Official IFrame Search Scanner
+    const htmlAudio = document.getElementById('html5-audio');
+    let ytPlayer = null;
+    let ytReady = false;
+    let ytScannerPlayer = null;
+    let ytScannerReady = false;
+    let ytScannerLock = Promise.resolve();
+    let ytPendingVideoId = null;
+    let streamWatchdogTimer = null;
+    let ytAutoplayTimer = null;
+    let ytDirectFallbackTimer = null;
+    let progressInterval = null;
+    let autocompleteDebounce = null;
+
+    /* ==========================================================================
+       INITIALIZATION & STORAGE
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadUserPreferences();
+      initSpectrumVisualizer();
+      initHeadlessYouTubeEngine();
+      bindHtml5AudioEvents();
+      setupFileDropAndInput();
+      setupOutsideClickHandlers();
+
+      // Initial live real-time search on load
+      const initialQuery = 'Juicy Luicy';
+      document.getElementById('search-input').value = initialQuery;
+      document.getElementById('clear-input-btn').classList.remove('hidden');
+      executeRealTimeSearch(initialQuery);
+    });
+
+    function loadUserPreferences() {
+      try {
+        const savedApiKey = localStorage.getItem('sonora_yt_api_key');
+        const savedProxy = localStorage.getItem('sonora_custom_proxy');
+        if (savedApiKey) {
+          state.ytApiKey = savedApiKey;
+          document.getElementById('yt-api-key-input').value = savedApiKey;
+        }
+        if (savedProxy) {
+          state.customProxyUrl = savedProxy;
+          document.getElementById('custom-proxy-input').value = savedProxy;
+        }
+      } catch (e) {}
+    }
+
+    function openNodesModal() {
+      document.getElementById('nodes-modal').classList.remove('hidden');
+    }
+
+    function closeNodesModal() {
+      document.getElementById('nodes-modal').classList.add('hidden');
+    }
+
+    function saveNodesConfig() {
+      state.ytApiKey = document.getElementById('yt-api-key-input').value.trim();
+      state.customProxyUrl = document.getElementById('custom-proxy-input').value.trim();
+      try {
+        localStorage.setItem('sonora_yt_api_key', state.ytApiKey);
+        localStorage.setItem('sonora_custom_proxy', state.customProxyUrl);
+      } catch (e) {}
+      closeNodesModal();
+      showToast('Konfigurasi API & Custom Node disimpan.');
+    }
+
+    function resetNodesConfig() {
+      state.ytApiKey = '';
+      state.customProxyUrl = '';
+      document.getElementById('yt-api-key-input').value = '';
+      document.getElementById('custom-proxy-input').value = '';
+      try {
+        localStorage.removeItem('sonora_yt_api_key');
+        localStorage.removeItem('sonora_custom_proxy');
+      } catch (e) {}
+      closeNodesModal();
+      showToast('Pengaturan dikembalikan ke default.');
+    }
+
+    function setupOutsideClickHandlers() {
+      document.addEventListener('click', (e) => {
+        const wrapper = document.getElementById('search-wrapper');
+        if (wrapper && !wrapper.contains(e.target)) {
+          hideAutocomplete();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          hideAutocomplete();
+          closeNodesModal();
+        }
+      });
+    }
+
+    /* ==========================================================================
+       HEADLESS YOUTUBE AUDIO ENGINE & OFFICIAL IFRAME SEARCH SCANNER
+       ========================================================================== */
+    function initHeadlessYouTubeEngine() {
+      window.onYouTubeIframeAPIReady = function () {
+        try {
+          ytPlayer = new YT.Player('yt-headless-player', {
+            height: '112',
+            width: '200',
+            playerVars: {
+              autoplay: 1,
+              controls: 0,
+              disablekb: 1,
+              fs: 0,
+              iv_load_policy: 3,
+              modestbranding: 1,
+              playsinline: 1,
+              rel: 0
+            },
+            events: {
+              onReady: (event) => {
+                ytReady = true;
+                event.target.setVolume(state.isMuted ? 0 : state.volume);
+                if (ytPendingVideoId) {
+                  const vid = ytPendingVideoId;
+                  ytPendingVideoId = null;
+                  playViaHeadlessYouTube(vid);
+                }
+              },
+              onStateChange: handleYtStateChange,
+              onError: handleYtPlayerError
+            }
+          });
+        } catch (e) {}
+
+        try {
+          ytScannerPlayer = new YT.Player('yt-scanner-player', {
+            height: '1',
+            width: '1',
+            playerVars: {
+              autoplay: 0,
+              controls: 0,
+              playsinline: 1
+            },
+            events: {
+              onReady: () => {
+                ytScannerReady = true;
+              }
+            }
+          });
+        } catch (e) {}
+      };
+
+      if (!document.getElementById('yt-iframe-api-script')) {
+        const tag = document.createElement('script');
+        tag.id = 'yt-iframe-api-script';
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      }
+    }
+
+    function handleYtStateChange(event) {
+      if (state.activeEngine !== 'youtube') return;
+      const YTState = window.YT && window.YT.PlayerState;
+      if (!YTState) return;
+
+      if (event.data === YTState.PLAYING) {
+        clearTimeout(streamWatchdogTimer);
+        clearTimeout(ytAutoplayTimer);
+        clearTimeout(ytDirectFallbackTimer);
+        state.isPlaying = true;
+        state.activeStreamType = 'full';
+        try {
+          if (ytPlayer && typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
+          if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
+            ytPlayer.setVolume(state.isMuted ? 0 : state.volume);
+          }
+          if (ytPlayer && typeof ytPlayer.setPlaybackRate === 'function') {
+            ytPlayer.setPlaybackRate(state.playbackSpeed);
+          }
+        } catch (e) {}
+        updatePlaybackStateUI();
+        setStreamStatus('Memutar Lagu Penuh (Full-Length Audio-Only)', 'FULL AUDIO', 'bg-emerald-500');
+      } else if (event.data === YTState.BUFFERING) {
+        setStreamStatus('Buffering aliran audio penuh...', 'BUFFERING', 'bg-amber-500');
+      } else if (event.data === YTState.PAUSED) {
+        state.isPlaying = false;
+        updatePlaybackStateUI();
+      } else if (event.data === YTState.ENDED) {
+        handleTrackEnded();
+      }
+    }
+
+    function handleYtPlayerError(event) {
+      if (state.activeEngine !== 'youtube') return;
+      clearTimeout(streamWatchdogTimer);
+      clearTimeout(ytAutoplayTimer);
+      clearTimeout(ytDirectFallbackTimer);
+
+      const currentTrack = state.queue[state.currentIndex];
+      if (!currentTrack) return;
+
+      const candidates = currentTrack.candidateVideoIds || [];
+      const nextIdx = (currentTrack.candidateIndex || 0) + 1;
+      if (nextIdx < candidates.length) {
+        currentTrack.candidateIndex = nextIdx;
+        currentTrack.videoId = candidates[nextIdx];
+        setStreamStatus(`Mencoba sumber audio penuh alternatif #${nextIdx + 1}...`, 'RETRYING', 'bg-amber-500');
+        playViaHeadlessYouTube(currentTrack.videoId);
+        return;
+      }
+
+      triggerBackupAudioStream(currentTrack, state.activePlaybackSeq);
+    }
+
+    function playViaHeadlessYouTube(videoId) {
+      if (!videoId) return;
+      state.activeEngine = 'youtube';
+      state.activeStreamType = 'full';
+      removeDirectEmbedIframe();
+
+      clearTimeout(ytAutoplayTimer);
+      clearTimeout(ytDirectFallbackTimer);
+
+      if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+        try {
+          ytPlayer.loadVideoById({ videoId: videoId, startSeconds: 0 });
+          ytPlayer.unMute();
+          ytPlayer.setVolume(state.isMuted ? 0 : state.volume);
+          ytPlayer.playVideo();
+
+          // Nudge autoplay in case browser paused initial start
+          ytAutoplayTimer = setTimeout(() => {
+            if (state.activeEngine === 'youtube' && !state.isPlaying && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+              try {
+                ytPlayer.unMute();
+                ytPlayer.playVideo();
+              } catch (e) {}
+            }
+          }, 1400);
+          return;
+        } catch (e) {}
+      }
+
+      ytPendingVideoId = videoId;
+      // Direct nocookie iframe fallback if JS API handshake is delayed in sandbox
+      ytDirectFallbackTimer = setTimeout(() => {
+        if (state.activeEngine === 'youtube' && !state.isPlaying && ytPendingVideoId === videoId) {
+          mountDirectEmbedIframe(videoId);
+        }
+      }, 2800);
+    }
+
+    function mountDirectEmbedIframe(videoId) {
+      removeDirectEmbedIframe();
+      const anchor = document.getElementById('yt-headless-anchor');
+      if (!anchor) return;
+      const iframe = document.createElement('iframe');
+      iframe.id = 'yt-direct-fallback-iframe';
+      iframe.width = '200';
+      iframe.height = '112';
+      iframe.allow = 'autoplay; encrypted-media';
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&controls=0&playsinline=1&rel=0`;
+      anchor.appendChild(iframe);
+      state.isPlaying = true;
+      updatePlaybackStateUI();
+      setStreamStatus('Memutar Lagu Penuh via Direct Stream', 'DIRECT FULL', 'bg-emerald-500');
+    }
+
+    function removeDirectEmbedIframe() {
+      const existing = document.getElementById('yt-direct-fallback-iframe');
+      if (existing && existing.parentNode) {
+        existing.parentNode.removeChild(existing);
+      }
+    }
+
+    /* ==========================================================================
+       REAL-TIME AUTOCOMPLETE & DUAL-REGION JSONP SEARCH ENGINE (100% CORS-FREE)
+       ========================================================================== */
+    function handleSearchFocus() {
+      const val = document.getElementById('search-input').value.trim();
+      if (val.length >= 2) {
+        fetchYouTubeSuggestJsonp(val);
+      }
+    }
+
+    function handleAutocompleteInput(val) {
+      const clearBtn = document.getElementById('clear-input-btn');
+      if (val.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+        hideAutocomplete();
+        return;
+      }
+
+      clearTimeout(autocompleteDebounce);
+      autocompleteDebounce = setTimeout(() => {
+        if (!extractYouTubeVideoId(val.trim())) {
+          fetchYouTubeSuggestJsonp(val.trim());
+        }
+      }, 180);
+    }
+
+    function fetchYouTubeSuggestJsonp(query) {
+      if (!query) return;
+      const cbName = `yt_suggest_cb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+      const script = document.createElement('script');
+
+      window[cbName] = (data) => {
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+        const suggestions = Array.isArray(data) && Array.isArray(data[1]) ? data[1].slice(0, 7) : [];
+        renderAutocompleteDropdown(suggestions);
+      };
+
+      script.src = `https://suggestqueries.google.com/complete/search?client=youtube&ds=yt&q=${encodeURIComponent(query)}&callback=${cbName}`;
+      script.onerror = () => {
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+      };
+      document.head.appendChild(script);
+    }
+
+    function renderAutocompleteDropdown(suggestions) {
+      const dropdown = document.getElementById('autocomplete-dropdown');
+      const list = document.getElementById('autocomplete-list');
+      if (!suggestions || suggestions.length === 0) {
+        hideAutocomplete();
+        return;
+      }
+
+      list.innerHTML = suggestions.map(item => {
+        const safeText = escapeHtml(item);
+        const encodedText = encodeURIComponent(item);
+        return `
+          <button type="button" onclick="selectAutocompleteItem('${encodedText}')"
+                  class="w-full px-3.5 py-2.5 text-left text-xs font-bold text-ink hover:bg-vermilion-tint hover:text-vermilion flex items-center justify-between transition-colors">
+            <span class="truncate">${safeText}</span>
+            <span class="text-[10px] font-mono text-stonemuted shrink-0 ml-2">CARI</span>
+          </button>
+        `;
+      }).join('');
+      dropdown.classList.remove('hidden');
+    }
+
+    function selectAutocompleteItem(encodedText) {
+      const text = decodeURIComponent(encodedText);
+      document.getElementById('search-input').value = text;
+      document.getElementById('clear-input-btn').classList.remove('hidden');
+      hideAutocomplete();
+      executeRealTimeSearch(text);
+    }
+
+    function hideAutocomplete() {
+      document.getElementById('autocomplete-dropdown').classList.add('hidden');
+    }
+
+    function clearSearchInput() {
+      const input = document.getElementById('search-input');
+      input.value = '';
+      document.getElementById('clear-input-btn').classList.add('hidden');
+      hideAutocomplete();
+      input.focus();
+    }
+
+    function triggerQuickSearch(term) {
+      document.getElementById('search-input').value = term;
+      document.getElementById('clear-input-btn').classList.remove('hidden');
+      hideAutocomplete();
+      switchStudioTab('search');
+      executeRealTimeSearch(term);
+    }
+
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      const query = document.getElementById('search-input').value.trim();
+      if (!query) return;
+      hideAutocomplete();
+      switchStudioTab('search');
+      executeRealTimeSearch(query);
+    }
+
+    async function executeRealTimeSearch(query) {
+      const searchSeq = ++state.activeSearchSeq;
+      const progressBanner = document.getElementById('search-progress-banner');
+      const progressText = document.getElementById('search-progress-text');
+      const heading = document.getElementById('results-heading');
+      const badge = document.getElementById('results-source-badge');
+
+      // Direct YouTube URL detection
+      const directVid = extractYouTubeVideoId(query);
+      if (directVid) {
+        const directTrack = {
+          id: `yt-${directVid}`,
+          type: 'youtube',
+          videoId: directVid,
+          candidateVideoIds: [directVid],
+          title: `YouTube Stream (${directVid})`,
+          artist: 'YouTube Music Direct',
+          album: 'Direct Link',
+          artwork: `https://i.ytimg.com/vi/${directVid}/hqdefault.jpg`,
+          duration: 0,
+          searchQuery: query
+        };
+        state.searchResults = [directTrack];
+        heading.textContent = `Tautan YouTube Terdeteksi`;
+        badge.textContent = '1 STREAM';
+        renderSearchResults(state.searchResults, query, '1 STREAM');
+        playNowFromSearch(0);
+        return;
+      }
+
+      progressBanner.classList.remove('hidden');
+      progressText.textContent = `Mencari "${query}" secara real-time...`;
+      heading.textContent = `Mencari "${query}"...`;
+      badge.textContent = 'SEARCHING';
+
+      const collectedMap = new Map();
+      const mergeTracks = (tracks) => {
+        if (searchSeq !== state.activeSearchSeq) return;
+        let added = 0;
+        (tracks || []).forEach(t => {
+          const key = `${t.title.toLowerCase().trim()}|${t.artist.toLowerCase().trim()}`;
+          if (!collectedMap.has(key)) {
+            collectedMap.set(key, t);
+            added++;
+          } else {
+            const existing = collectedMap.get(key);
+            if (!existing.videoId && t.videoId) existing.videoId = t.videoId;
+            if (!existing.previewUrl && t.previewUrl) existing.previewUrl = t.previewUrl;
+            if (!existing.fullAudioUrl && t.fullAudioUrl) existing.fullAudioUrl = t.fullAudioUrl;
+          }
+        });
+        if (added > 0) {
+          state.searchResults = Array.from(collectedMap.values());
+          heading.textContent = `Hasil untuk "${query}"`;
+          badge.textContent = `${state.searchResults.length} HASIL`;
+          renderSearchResults(state.searchResults, query, `${state.searchResults.length} HASIL`);
+        }
+      };
+
+      // Fast CORS-free JSONP searches (Indonesia + Global + Deezer)
+      const fastEngines = [
+        searchItunesJsonpRealTime(query, 'ID').then(mergeTracks),
+        searchItunesJsonpRealTime(query, 'US').then(mergeTracks),
+        searchDeezerJsonpRealTime(query).then(mergeTracks)
+      ];
+
+      await Promise.allSettled(fastEngines);
+      if (searchSeq !== state.activeSearchSeq) return;
+
+      // Always include a direct real-time full-length query card at the top or if catalog is sparse
+      if (collectedMap.size === 0) {
+        mergeTracks([{
+          id: `realtime-${Date.now()}`,
+          type: 'youtube',
+          title: query,
+          artist: 'YouTube Music Real-Time',
+          album: 'Full-Length Audio Search',
+          artwork: `https://placehold.co/300x300/F04422/FFFFFF?text=${encodeURIComponent(query.slice(0, 12))}`,
+          duration: 0,
+          searchQuery: `${query} official audio`
+        }]);
+      }
+
+      progressBanner.classList.add('hidden');
+      state.searchResults = Array.from(collectedMap.values());
+      heading.textContent = `Hasil untuk "${query}"`;
+      badge.textContent = `${state.searchResults.length} HASIL`;
+      renderSearchResults(state.searchResults, query, `${state.searchResults.length} HASIL`);
+
+      // Background pre-resolve full-length YouTube Video IDs & Audius streams for top 12 tracks
+      preResolveTopResults(state.searchResults.slice(0, 12), searchSeq);
+    }
+
+    function searchItunesJsonpRealTime(query, country = 'ID') {
+      return new Promise((resolve) => {
+        const cbName = `itunes_cb_${country}_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+        const script = document.createElement('script');
+        const timer = setTimeout(() => {
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+          resolve([]);
+        }, 4000);
+
+        window[cbName] = (data) => {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+          const tracks = ((data && data.results) || []).map(item => ({
+            id: `itunes-${item.trackId}`,
+            type: 'catalog',
+            title: item.trackName || query,
+            artist: item.artistName || 'Unknown Artist',
+            album: item.collectionName || 'Single',
+            artwork: (item.artworkUrl100 || '').replace('100x100bb', '400x400bb') || 'https://placehold.co/300x300/F5F2EB/18181B?text=SONORA',
+            previewUrl: item.previewUrl || null,
+            duration: item.trackTimeMillis ? Math.round(item.trackTimeMillis / 1000) : 0,
+            searchQuery: `${item.artistName || ''} ${item.trackName || query} official audio`.trim()
+          }));
+          resolve(tracks);
+        };
+
+        script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&country=${country}&limit=15&callback=${cbName}`;
+        script.onerror = () => {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+          resolve([]);
+        };
+        document.head.appendChild(script);
+      });
+    }
+
+    function searchDeezerJsonpRealTime(query) {
+      return new Promise((resolve) => {
+        const cbName = `deezer_cb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+        const script = document.createElement('script');
+        const timer = setTimeout(() => {
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+          resolve([]);
+        }, 4000);
+
+        window[cbName] = (data) => {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+          const tracks = ((data && data.data) || []).map(item => ({
+            id: `deezer-${item.id}`,
+            type: 'catalog',
+            title: item.title || query,
+            artist: (item.artist && item.artist.name) || 'Unknown Artist',
+            album: (item.album && item.album.title) || 'Single',
+            artwork: (item.album && (item.album.cover_medium || item.album.cover_big)) || 'https://placehold.co/300x300/F5F2EB/18181B?text=SONORA',
+            previewUrl: item.preview || null,
+            duration: item.duration || 0,
+            searchQuery: `${(item.artist && item.artist.name) || ''} ${item.title || query} official audio`.trim()
+          }));
+          resolve(tracks);
+        };
+
+        script.src = `https://api.deezer.com/search?q=${encodeURIComponent(query)}&limit=12&output=jsonp&callback=${cbName}`;
+        script.onerror = () => {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+          resolve([]);
+        };
+        document.head.appendChild(script);
+      });
+    }
+
+    async function searchYouTubeDataApi(query) {
+      if (!state.ytApiKey) return [];
+      try {
+        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&maxResults=8&q=${encodeURIComponent(query)}&key=${encodeURIComponent(state.ytApiKey)}`;
+        const res = await fetchWithTimeout(url, 3500);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data.items || []).map(it => ({
+          id: `yt-${it.id.videoId}`,
+          type: 'youtube',
+          videoId: it.id.videoId,
+          title: it.snippet.title,
+          artist: it.snippet.channelTitle,
+          album: 'YouTube Music',
+          artwork: (it.snippet.thumbnails && it.snippet.thumbnails.high && it.snippet.thumbnails.high.url) || `https://i.ytimg.com/vi/${it.id.videoId}/hqdefault.jpg`,
+          duration: 0,
+          searchQuery: it.snippet.title
+        }));
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function preResolveTopResults(tracks, searchSeq) {
+      for (const track of tracks) {
+        if (searchSeq !== state.activeSearchSeq) return;
+        // Pause background pre-resolution while user is actively loading a clicked song
+        while (state.isResolvingPlayback) {
+          await new Promise(r => setTimeout(r, 250));
+          if (searchSeq !== state.activeSearchSeq) return;
+        }
+        if (track.videoId || track.fullAudioUrl) continue;
+
+        const cleanQ = cleanTrackQuery(track.title, track.artist);
+        const cacheKey = cleanQ.toLowerCase();
+        if (state.resolvedCache.has(cacheKey)) {
+          const cached = state.resolvedCache.get(cacheKey);
+          if (cached.videoIds && cached.videoIds.length > 0) {
+            track.candidateVideoIds = cached.videoIds;
+            track.videoId = cached.videoIds[0];
+          }
+          if (cached.fullAudioUrl) track.fullAudioUrl = cached.fullAudioUrl;
+          continue;
+        }
+
+        const [ids, audius] = await Promise.all([
+          resolveCandidateYouTubeVideoIds(`${cleanQ} official audio`, false),
+          searchAudiusFullTrack(cleanQ)
+        ]);
+
+        if (ids.length > 0 || (audius && audius.streamUrl)) {
+          state.resolvedCache.set(cacheKey, {
+            videoIds: ids,
+            fullAudioUrl: audius ? audius.streamUrl : null
+          });
+        }
+
+        if (ids.length > 0) {
+          track.candidateVideoIds = ids;
+          track.videoId = ids[0];
+        }
+        if (audius && audius.streamUrl) {
+          track.fullAudioUrl = audius.streamUrl;
+        }
+      }
+    }
+
+    function renderSearchResults(results, query, badgeText) {
+      const grid = document.getElementById('search-results-grid');
+      if (!results || results.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-10 text-center studio-subcard rounded-2xl p-4">
+            <p class="font-bold text-sm text-ink">Tidak ditemukan lagu untuk "${escapeHtml(query)}"</p>
+            <p class="text-xs text-slatewarm mt-1">Coba kata kunci lain atau muat file audio lokal.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = results.map((track, idx) => {
+        const durStr = track.duration > 0 ? formatTime(track.duration) : 'FULL';
+        return `
+          <div class="studio-subcard hover:bg-white rounded-xl p-2.5 flex items-center gap-3 transition-colors group">
+            <div onclick="playNowFromSearch(${idx})" class="relative w-14 h-14 rounded-lg border-2 border-ink overflow-hidden shrink-0 cursor-pointer bg-sand">
+              <img src="${escapeHtml(track.artwork)}"
+                   onerror="this.src='https://placehold.co/200x200/F5F2EB/18181B?text=S//'"
+                   alt="${escapeHtml(track.title)}"
+                   class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-ink/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+
+            <div onclick="playNowFromSearch(${idx})" class="min-w-0 flex-1 cursor-pointer">
+              <p class="text-xs sm:text-sm font-bold text-ink truncate group-hover:text-vermilion transition-colors">${escapeHtml(track.title)}</p>
+              <p class="text-[11px] font-medium text-slatewarm truncate">${escapeHtml(track.artist)}</p>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="px-1.5 py-0.5 rounded bg-vermilion-tint text-vermilion border border-ink text-[9px] font-mono font-bold">FULL AUDIO</span>
+                <span class="text-[10px] font-mono text-stonemuted">${durStr}</span>
+              </div>
+            </div>
+
+            <button type="button" onclick="enqueueFromSearch(${idx})" title="Tambah ke Antrean"
+                    class="tactile-btn p-2 rounded-lg bg-offwhite hover:bg-ink hover:text-white text-ink shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       5-LAYER FULL-LENGTH VIDEO ID & STREAM RESOLVER (100% CORS-PROOF)
+       ========================================================================== */
+    async function resolveCandidateYouTubeVideoIds(query, isPriority = true) {
+      const collected = [];
+      const addIds = (ids) => {
+        (ids || []).forEach(id => {
+          if (id && /^[a-zA-Z0-9_-]{11}$/.test(id) && !collected.includes(id)) {
+            collected.push(id);
+          }
+        });
+      };
+
+      // Run all CORS-proof YouTube search engines in parallel
+      const tasks = [
+        searchYouTubeHtmlJsonp(query),
+        searchPipedPublicNodes(query),
+        searchMusicBrainzYouTubeIds(query)
+      ];
+
+      // Only use serialized official IFrame scanner for priority clicks or when fast sources need backup
+      if (isPriority) {
+        tasks.push(scanYouTubeIdsViaOfficialIframe(query));
+      }
+
+      if (state.ytApiKey) {
+        tasks.push(searchYouTubeDataApi(query).then(list => list.map(t => t.videoId)));
+      }
+
+      const results = await Promise.allSettled(tasks);
+      results.forEach(res => {
+        if (res.status === 'fulfilled' && Array.isArray(res.value)) {
+          addIds(res.value);
+        }
+      });
+
+      // If still empty and scanner wasn't run yet, run serialized scanner now
+      if (collected.length === 0 && !isPriority) {
+        const scanned = await scanYouTubeIdsViaOfficialIframe(query);
+        addIds(scanned);
+      }
+
+      return collected.slice(0, 8);
+    }
+
+    // Layer 1: CORS-Free JSONP YouTube Search HTML Extractor (Works in Origin: null sandboxes)
+    function searchYouTubeHtmlJsonp(query) {
+      return new Promise((resolve) => {
+        const targetUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}&sp=EgIQAQ%253D%253D`;
+        const cbName = `yt_html_jsonp_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+        const script = document.createElement('script');
+        let settled = false;
+
+        const cleanup = () => {
+          if (settled) return;
+          settled = true;
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        };
+
+        const timer = setTimeout(() => {
+          cleanup();
+          resolve([]);
+        }, 4200);
+
+        window[cbName] = (payload) => {
+          clearTimeout(timer);
+          cleanup();
+          const html = payload && typeof payload.contents === 'string' ? payload.contents : '';
+          if (!html) {
+            resolve([]);
+            return;
+          }
+          const ids = [];
+          const regex = /"videoId":"([a-zA-Z0-9_-]{11})"/g;
+          let match;
+          while ((match = regex.exec(html)) !== null && ids.length < 8) {
+            if (!ids.includes(match[1])) {
+              ids.push(match[1]);
+            }
+          }
+          resolve(ids);
+        };
+
+        script.src = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}&callback=${cbName}`;
+        script.onerror = () => {
+          clearTimeout(timer);
+          cleanup();
+          resolve([]);
+        };
+        document.head.appendChild(script);
+      });
+    }
+
+    // Layer 2: Mutex-Serialized Official YouTube IFrame Search Scanner (Never returns stale list)
+    function scanYouTubeIdsViaOfficialIframe(query) {
+      const runScan = () => new Promise((resolve) => {
+        if (!ytScannerReady || !ytScannerPlayer || typeof ytScannerPlayer.cuePlaylist !== 'function') {
+          resolve([]);
+          return;
+        }
+        try {
+          const prevList = typeof ytScannerPlayer.getPlaylist === 'function' ? (ytScannerPlayer.getPlaylist() || []) : [];
+          const prevSig = JSON.stringify(prevList);
+
+          ytScannerPlayer.cuePlaylist({
+            listType: 'search',
+            list: query,
+            index: 0
+          });
+
+          let attempts = 0;
+          const poll = setInterval(() => {
+            attempts++;
+            try {
+              const list = typeof ytScannerPlayer.getPlaylist === 'function' ? ytScannerPlayer.getPlaylist() : null;
+              if (Array.isArray(list) && list.length > 0 && JSON.stringify(list) !== prevSig) {
+                clearInterval(poll);
+                resolve(list.slice(0, 6));
+                return;
+              }
+            } catch (e) {}
+
+            if (attempts >= 14) {
+              clearInterval(poll);
+              resolve([]);
+            }
+          }, 220);
+        } catch (e) {
+          resolve([]);
+        }
+      });
+
+      const chained = ytScannerLock.then(runScan, runScan);
+      ytScannerLock = chained.catch(() => {});
+      return chained;
+    }
+
+    // Layer 3: MusicBrainz Official Open API (Access-Control-Allow-Origin: *)
+    async function searchMusicBrainzYouTubeIds(query) {
+      try {
+        const url = `https://musicbrainz.org/ws/2/recording?query=${encodeURIComponent(query)}&limit=5&inc=url-rels&fmt=json`;
+        const res = await fetchWithTimeout(url, 3200);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const ids = [];
+        for (const rec of (data.recordings || [])) {
+          for (const rel of (rec.relations || [])) {
+            const resUrl = rel.url && rel.url.resource;
+            const vid = extractYouTubeVideoId(resUrl);
+            if (vid && !ids.includes(vid)) ids.push(vid);
+          }
+        }
+        return ids;
+      } catch (e) {
+        return [];
+      }
+    }
+
+    // Layer 4: Expanded 10-Node Public Piped / Invidious JSON Race
+    async function searchPipedPublicNodes(query) {
+      const q = encodeURIComponent(query);
+      const nodes = [
+        `https://inv.nadeko.net/api/v1/search?q=${q}&type=video`,
+        `https://invidious.nerdvpn.de/api/v1/search?q=${q}&type=video`,
+        `https://yewtu.be/api/v1/search?q=${q}&type=video`,
+        `https://invidious.privacyredirect.com/api/v1/search?q=${q}&type=video`,
+        `https://invidious.fdn.fr/api/v1/search?q=${q}&type=video`,
+        `https://iv.datura.network/api/v1/search?q=${q}&type=video`,
+        `https://pipedapi.kavin.rocks/search?q=${q}&filter=music_songs`,
+        `https://pipedapi.adminforge.de/search?q=${q}&filter=music_songs`,
+        `https://api.piped.private.coffee/search?q=${q}&filter=music_songs`,
+        `https://pipedapi.tokhmi.xyz/search?q=${q}&filter=music_songs`
+      ];
+
+      try {
+        const winner = await Promise.any(nodes.map(async (endpoint) => {
+          const res = await fetchWithTimeout(endpoint, 3200);
+          if (!res.ok) throw new Error('Node unavailable');
+          const json = await res.json();
+          const items = Array.isArray(json) ? json : (json.items || []);
+          const ids = items.map(it => extractYouTubeVideoId(it.url || it.videoId || '')).filter(Boolean);
+          if (ids.length === 0) throw new Error('No IDs');
+          return ids;
+        }));
+        return winner;
+      } catch (e) {
+        return [];
+      }
+    }
+
+    // Layer 5: Audius Official Load-Balanced Full-Length MP3 Stream Engine (Access-Control-Allow-Origin: *)
+    async function searchAudiusFullTrack(query) {
+      try {
+        const searchUrl = `https://api.audius.co/v1/tracks/search?query=${encodeURIComponent(query)}&limit=3&app_name=SONORA_HIFI`;
+        const res = await fetchWithTimeout(searchUrl, 3200);
+        if (!res.ok) return null;
+        const json = await res.json();
+        const first = json && Array.isArray(json.data) && json.data[0];
+        if (!first || !first.id) return null;
+        return {
+          streamUrl: `https://api.audius.co/v1/tracks/${encodeURIComponent(first.id)}/stream?app_name=SONORA_HIFI`,
+          duration: first.duration || 0
+        };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function triggerBackupAudioStream(track, playbackSeq) {
+      if (!track) return;
+      removeDirectEmbedIframe();
+
+      // Try pre-resolved or on-demand Audius full-length stream first
+      let fullUrl = track.fullAudioUrl;
+      if (!fullUrl) {
+        const audius = await searchAudiusFullTrack(cleanTrackQuery(track.title, track.artist));
+        if (audius && audius.streamUrl) {
+          fullUrl = audius.streamUrl;
+          track.fullAudioUrl = fullUrl;
+        }
+      }
+
+      if (fullUrl) {
+        state.activeEngine = 'html5';
+        state.activeStreamType = 'full';
+        htmlAudio.src = fullUrl;
+        htmlAudio.playbackRate = state.playbackSpeed;
+        htmlAudio.volume = state.isMuted ? 0 : state.volume / 100;
+        try {
+          await htmlAudio.play();
+          state.isPlaying = true;
+          updatePlaybackStateUI();
+          setStreamStatus('Memutar Lagu Penuh (Full-Length Audio Stream)', 'FULL AUDIO', 'bg-emerald-500');
+          return;
+        } catch (e) {}
+      }
+
+      // Temporary preview fallback while background full-length YouTube resolver upgrades it
+      if (track.previewUrl) {
+        state.activeEngine = 'html5';
+        state.activeStreamType = 'preview';
+        htmlAudio.src = track.previewUrl;
+        htmlAudio.playbackRate = state.playbackSpeed;
+        htmlAudio.volume = state.isMuted ? 0 : state.volume / 100;
+        htmlAudio.play().then(() => {
+          state.isPlaying = true;
+          updatePlaybackStateUI();
+          setStreamStatus('Memutar Audio Sementara (Mencari Stream Penuh...)', 'UPGRADING...', 'bg-amber-500');
+          upgradePreviewToFullLengthStream(track, playbackSeq);
+        }).catch(() => {
+          showToast('Klik tombol Putar untuk memulai audio.');
+        });
+      } else {
+        setStreamStatus('Sumber audio dibatasi jaringan. Coba lagu lain.', 'OFFLINE', 'bg-vermilion');
+      }
+    }
+
+    // Automatically upgrades a temporary 30s sample to full-length YouTube stream as soon as resolved
+    async function upgradePreviewToFullLengthStream(track, playbackSeq) {
+      if (!track || state.activeStreamType !== 'preview') return;
+      const cleanQ = cleanTrackQuery(track.title, track.artist);
+      const altIds = await resolveCandidateYouTubeVideoIds(`${cleanQ} lyrics audio`, true);
+      if (playbackSeq !== state.activePlaybackSeq || state.activeStreamType !== 'preview') return;
+
+      if (altIds.length > 0) {
+        track.candidateVideoIds = altIds;
+        track.candidateIndex = 0;
+        track.videoId = altIds[0];
+        state.resolvedCache.set(cleanQ.toLowerCase(), { videoIds: altIds, fullAudioUrl: track.fullAudioUrl || null });
+
+        try {
+          htmlAudio.pause();
+          htmlAudio.removeAttribute('src');
+        } catch (e) {}
+
+        setStreamStatus('Beralih Otomatis ke Lagu Penuh (Full-Length)...', 'FULL AUDIO', 'bg-emerald-500');
+        playViaHeadlessYouTube(altIds[0]);
+      }
+    }
+// ... existing code ... -->
+    async function playTrackAtIndex(index) {
+      if (index < 0 || index >= state.queue.length) return;
+
+      stopAllAudioEngines();
+      const playbackSeq = ++state.activePlaybackSeq;
+      state.isResolvingPlayback = true;
+      state.currentIndex = index;
+      const track = state.queue[index];
+
+      updateNowPlayingDeck(track);
+      renderQueue();
+
+      try {
+        // 1. LOCAL HI-FI FILE (Routed through 5-Band Web Audio DSP EQ)
+        if (track.type === 'local' && track.audioUrl) {
+          state.activeEngine = 'local';
+          ensureLocalWebAudioPipeline();
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          localAudioEl.src = track.audioUrl;
+          localAudioEl.playbackRate = state.playbackSpeed;
+          localAudioEl.volume = state.isMuted ? 0 : state.volume / 100;
+          localAudioEl.play().then(() => {
+            state.isPlaying = true;
+            updatePlaybackStateUI();
+            setStreamStatus('Memutar File Lokal Hi-Fi (5-Band DSP Aktif)', 'LOCAL DSP', 'bg-cobalt');
+          }).catch(() => {
+            showToast('Klik tombol Putar untuk memulai audio.');
+          });
+          return;
+        }
+
+        // 2. CUSTOM STREAM PROXY (If user configured a custom backend endpoint)
+        if (state.customProxyUrl && state.customProxyUrl.includes('{id}') && track.videoId) {
+          state.activeEngine = 'html5';
+          state.activeStreamType = 'full';
+          htmlAudio.src = state.customProxyUrl.replace('{id}', encodeURIComponent(track.videoId));
+          htmlAudio.playbackRate = state.playbackSpeed;
+          htmlAudio.volume = state.isMuted ? 0 : state.volume / 100;
+          htmlAudio.play().catch(() => {});
+          setStreamStatus('Memutar via Custom Proxy Node', 'CUSTOM STREAM', 'bg-cobalt');
+          return;
+        }
+
+        // Check resolved cache before running network resolution
+        const cleanQ = cleanTrackQuery(track.title, track.artist);
+        const cacheKey = cleanQ.toLowerCase();
+        if (!track.videoId && state.resolvedCache.has(cacheKey)) {
+          const cached = state.resolvedCache.get(cacheKey);
+          if (cached.videoIds && cached.videoIds.length > 0) {
+            track.candidateVideoIds = cached.videoIds;
+            track.videoId = cached.videoIds[0];
+          }
+          if (cached.fullAudioUrl && !track.fullAudioUrl) {
+            track.fullAudioUrl = cached.fullAudioUrl;
+          }
+        }
+
+        // 3. RESOLVE REAL YOUTUBE VIDEO IDs OR FULL-LENGTH AUDIUS STREAM IN PARALLEL
+        if (track.videoId) {
+          track.candidateVideoIds = track.candidateVideoIds || [track.videoId];
+          track.candidateIndex = 0;
+          setStreamStatus('Menyiapkan Lagu Penuh (Full-Length)...', 'CONNECTING', 'bg-amber-500');
+          playViaHeadlessYouTube(track.videoId);
+        } else {
+          setStreamStatus('Mencari sumber lagu penuh...', 'RESOLVING', 'bg-amber-500');
+          const searchTerm = track.searchQuery || `${cleanQ} official audio`;
+
+          const [videoIds, audiusMatch] = await Promise.all([
+            resolveCandidateYouTubeVideoIds(searchTerm, true),
+            searchAudiusFullTrack(cleanQ)
+          ]);
+
+          if (playbackSeq !== state.activePlaybackSeq) return;
+
+          if (audiusMatch && audiusMatch.streamUrl) {
+            track.fullAudioUrl = audiusMatch.streamUrl;
+            if (audiusMatch.duration > 0 && !track.duration) {
+              track.duration = audiusMatch.duration;
+            }
+          }
+
+          if (videoIds.length > 0 || track.fullAudioUrl) {
+            state.resolvedCache.set(cacheKey, {
+              videoIds: videoIds,
+              fullAudioUrl: track.fullAudioUrl || null
+            });
+          }
+
+          if (videoIds.length > 0) {
+            track.candidateVideoIds = videoIds;
+            track.candidateIndex = 0;
+            track.videoId = videoIds[0];
+            setStreamStatus('Menyiapkan Lagu Penuh (Full-Length)...', 'CONNECTING', 'bg-amber-500');
+            playViaHeadlessYouTube(videoIds[0]);
+          } else {
+            await triggerBackupAudioStream(track, playbackSeq);
+            return;
+          }
+        }
+
+        // 4. Smart Network Watchdog (Fallback if YouTube embed stalls within 6.5s)
+        streamWatchdogTimer = setTimeout(() => {
+          if (playbackSeq !== state.activePlaybackSeq) return;
+          if (!state.isPlaying) {
+            triggerBackupAudioStream(track, playbackSeq);
+          }
+        }, 6500);
+      } finally {
+        state.isResolvingPlayback = false;
+      }
+    }
+
+    async function switchAudioStreamSource() {
+      const currentTrack = state.queue[state.currentIndex];
+      if (!currentTrack) {
+        showToast('Pilih lagu terlebih dahulu.');
+        return;
+      }
+
+      const candidates = currentTrack.candidateVideoIds || [];
+      const nextCandIdx = (currentTrack.candidateIndex || 0) + 1;
+
+      if (nextCandIdx < candidates.length) {
+        currentTrack.candidateIndex = nextCandIdx;
+        currentTrack.videoId = candidates[nextCandIdx];
+        showToast(`Beralih ke versi audio penuh #${nextCandIdx + 1}...`);
+        setStreamStatus(`Memuat Versi Lagu Penuh #${nextCandIdx + 1}...`, 'SWITCHING', 'bg-amber-500');
+        playViaHeadlessYouTube(currentTrack.videoId);
+        return;
+      }
+
+      // Fetch fresh alternate full-length candidates
+      const cleanQ = cleanTrackQuery(currentTrack.title, currentTrack.artist);
+      const altQuery = `${cleanQ} lyrics audio`;
+      showToast('Mencari versi audio penuh alternatif...');
+      setStreamStatus('Mencari Versi Lyrics / Audio Penuh...', 'SWITCHING', 'bg-amber-500');
+      const altIds = await resolveCandidateYouTubeVideoIds(altQuery, true);
+      const freshIds = altIds.filter(id => !candidates.includes(id));
+
+      if (freshIds.length > 0) {
+        currentTrack.candidateVideoIds = [...candidates, ...freshIds];
+        currentTrack.candidateIndex = candidates.length;
+        currentTrack.videoId = freshIds[0];
+        state.resolvedCache.set(cleanQ.toLowerCase(), {
+          videoIds: currentTrack.candidateVideoIds,
+          fullAudioUrl: currentTrack.fullAudioUrl || null
+        });
+        playViaHeadlessYouTube(currentTrack.videoId);
+      } else if (candidates.length > 0) {
+        currentTrack.candidateIndex = 0;
+        currentTrack.videoId = candidates[0];
+        playViaHeadlessYouTube(currentTrack.videoId);
+      } else {
+        playTrackAtIndex(state.currentIndex);
+      }
+    }
+
+    function stopAllAudioEngines() {
+      clearTimeout(streamWatchdogTimer);
+      clearTimeout(ytAutoplayTimer);
+      clearTimeout(ytDirectFallbackTimer);
+      removeDirectEmbedIframe();
+      state.isPlaying = false;
+
+      if (ytReady && ytPlayer && typeof ytPlayer.stopVideo === 'function') {
+        try { ytPlayer.stopVideo(); } catch (e) {}
+      }
+      try {
+        htmlAudio.pause();
+        htmlAudio.removeAttribute('src');
+        htmlAudio.load();
+      } catch (e) {}
+
+      if (localAudioEl) {
+        try {
+          localAudioEl.pause();
+          localAudioEl.removeAttribute('src');
+          localAudioEl.load();
+        } catch (e) {}
+      }
+    }
+
+    /* ==========================================================================
+       QUEUE & TRANSPORT CONTROLS
+       ========================================================================== */
+    function playNowFromSearch(searchIdx) {
+      const track = state.searchResults[searchIdx];
+      if (!track) return;
+      const cloned = { ...track };
+      const existingIdx = state.queue.findIndex(t => t.id === cloned.id);
+      if (existingIdx !== -1) {
+        playTrackAtIndex(existingIdx);
+      } else {
+        state.queue.push(cloned);
+        playTrackAtIndex(state.queue.length - 1);
+      }
+    }
+
+    function enqueueFromSearch(searchIdx) {
+      const track = state.searchResults[searchIdx];
+      if (!track) return;
+      const cloned = { ...track };
+      state.queue.push(cloned);
+      renderQueue();
+      showToast(`Ditambahkan ke antrean: ${cloned.title}`);
+      if (state.currentIndex === -1) {
+        playTrackAtIndex(0);
+      }
+    }
+
+    function removeFromQueue(idx, event) {
+      if (event) event.stopPropagation();
+      const wasCurrent = idx === state.currentIndex;
+      state.queue.splice(idx, 1);
+
+      if (state.queue.length === 0) {
+        stopAllAudioEngines();
+        state.currentIndex = -1;
+        resetDeckUI();
+        renderQueue();
+        return;
+      }
+
+      if (wasCurrent) {
+        const nextIdx = idx < state.queue.length ? idx : 0;
+        playTrackAtIndex(nextIdx);
+      } else {
+        if (idx < state.currentIndex) {
+          state.currentIndex--;
+        }
+        renderQueue();
+      }
+    }
+
+    function clearQueue() {
+      stopAllAudioEngines();
+      state.queue = [];
+      state.currentIndex = -1;
+      resetDeckUI();
+      renderQueue();
+      showToast('Antrean dikosongkan.');
+    }
+
+    function renderQueue() {
+      const listEl = document.getElementById('queue-list');
+      const badgeEl = document.getElementById('queue-badge');
+      badgeEl.textContent = state.queue.length;
+
+      if (state.queue.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-8 text-center text-xs text-slatewarm font-medium">
+            Antrean masih kosong. Klik salah satu lagu hasil pencarian untuk memutar atau menambahkannya ke antrean.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = state.queue.map((track, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        return `
+          <div onclick="playTrackAtIndex(${idx})"
+               class="p-2.5 rounded-xl border-2 border-ink flex items-center justify-between gap-2.5 cursor-pointer transition-colors ${isCurrent ? 'bg-vermilion-tint' : 'bg-offwhite hover:bg-white'}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="relative w-9 h-9 rounded-lg border border-ink overflow-hidden shrink-0 bg-sand">
+                <img src="${escapeHtml(track.artwork)}"
+                     onerror="this.src='https://placehold.co/100x100/F5F2EB/18181B?text=S//'"
+                     alt="Cover"
+                     class="w-full h-full object-cover" />
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-bold truncate ${isCurrent ? 'text-vermilion' : 'text-ink'}">${escapeHtml(track.title)}</p>
+                <p class="text-[11px] text-slatewarm truncate">${escapeHtml(track.artist)}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              ${isCurrent && state.isPlaying ? `
+                <div class="flex items-end gap-0.5 h-3.5 px-1">
+                  <span class="w-1 bg-vermilion rounded-full eq-bar-1"></span>
+                  <span class="w-1 bg-vermilion rounded-full eq-bar-2"></span>
+                  <span class="w-1 bg-vermilion rounded-full eq-bar-3"></span>
+                </div>
+              ` : ''}
+              <button type="button" onclick="removeFromQueue(${idx}, event)" title="Hapus"
+                      class="p-1.5 rounded-lg hover:bg-vermilion hover:text-white text-ink transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function togglePlayPause() {
+      if (state.queue.length === 0) {
+        if (state.searchResults.length > 0) {
+          playNowFromSearch(0);
+        } else {
+          showToast('Pilih lagu terlebih dahulu.');
+        }
+        return;
+      }
+
+      if (state.currentIndex === -1) {
+        playTrackAtIndex(0);
+        return;
+      }
+
+      if (state.activeEngine === 'youtube') {
+        if (ytReady && ytPlayer) {
+          if (state.isPlaying) {
+            ytPlayer.pauseVideo();
+            state.isPlaying = false;
+          } else {
+            ytPlayer.unMute();
+            ytPlayer.playVideo();
+            state.isPlaying = true;
+          }
+          updatePlaybackStateUI();
+        }
+      } else if (state.activeEngine === 'html5') {
+        if (htmlAudio.paused) {
+          htmlAudio.play().then(() => {
+            state.isPlaying = true;
+            updatePlaybackStateUI();
+          }).catch(() => {});
+        } else {
+          htmlAudio.pause();
+          state.isPlaying = false;
+          updatePlaybackStateUI();
+        }
+      } else if (state.activeEngine === 'local' && localAudioEl) {
+        if (localAudioEl.paused) {
+          localAudioEl.play().then(() => {
+            state.isPlaying = true;
+            updatePlaybackStateUI();
+          }).catch(() => {});
+        } else {
+          localAudioEl.pause();
+          state.isPlaying = false;
+          updatePlaybackStateUI();
+        }
+      }
+    }
+
+    function playNext() {
+      if (state.queue.length === 0) return;
+      if (state.isShuffle && state.queue.length > 1) {
+        let randIdx;
+        do {
+          randIdx = Math.floor(Math.random() * state.queue.length);
+        } while (randIdx === state.currentIndex);
+        playTrackAtIndex(randIdx);
+        return;
+      }
+      const nextIdx = state.currentIndex + 1;
+      if (nextIdx < state.queue.length) {
+        playTrackAtIndex(nextIdx);
+      } else if (state.repeatMode === 'all') {
+        playTrackAtIndex(0);
+      } else {
+        state.isPlaying = false;
+        updatePlaybackStateUI();
+      }
+    }
+
+    function playPrevious() {
+      if (state.queue.length === 0) return;
+      const curTime = getCurrentPlaybackTime();
+      if (curTime > 3) {
+        seekToSeconds(0);
+        return;
+      }
+      const prevIdx = state.currentIndex - 1;
+      if (prevIdx >= 0) {
+        playTrackAtIndex(prevIdx);
+      } else {
+        playTrackAtIndex(state.queue.length - 1);
+      }
+    }
+
+    function handleTrackEnded() {
+      if (state.repeatMode === 'one') {
+        seekToSeconds(0);
+        if (state.activeEngine === 'youtube' && ytPlayer) ytPlayer.playVideo();
+        else if (state.activeEngine === 'html5') htmlAudio.play().catch(() => {});
+        else if (state.activeEngine === 'local' && localAudioEl) localAudioEl.play().catch(() => {});
+        return;
+      }
+      playNext();
+    }
+
+    function toggleShuffle() {
+      state.isShuffle = !state.isShuffle;
+      const btn = document.getElementById('shuffle-btn');
+      if (state.isShuffle) {
+        btn.classList.remove('bg-offwhite', 'text-stonemuted');
+        btn.classList.add('bg-vermilion', 'text-white');
+      } else {
+        btn.classList.add('bg-offwhite', 'text-stonemuted');
+        btn.classList.remove('bg-vermilion', 'text-white');
+      }
+    }
+
+    function cycleRepeat() {
+      const modes = ['off', 'all', 'one'];
+      state.repeatMode = modes[(modes.indexOf(state.repeatMode) + 1) % modes.length];
+      const btn = document.getElementById('repeat-btn');
+      const badge = document.getElementById('repeat-one-badge');
+
+      if (state.repeatMode === 'off') {
+        btn.classList.add('bg-offwhite', 'text-stonemuted');
+        btn.classList.remove('bg-ink', 'text-white');
+        badge.classList.add('hidden');
+      } else if (state.repeatMode === 'all') {
+        btn.classList.remove('bg-offwhite', 'text-stonemuted');
+        btn.classList.add('bg-ink', 'text-white');
+        badge.classList.add('hidden');
+      } else {
+        btn.classList.remove('bg-offwhite', 'text-stonemuted');
+        btn.classList.add('bg-ink', 'text-white');
+        badge.classList.remove('hidden');
+      }
+    }
+
+    function cycleSpeed() {
+      const speeds = [0.75, 1.0, 1.15, 1.25, 1.5];
+      state.playbackSpeed = speeds[(speeds.indexOf(state.playbackSpeed) + 1) % speeds.length];
+      document.getElementById('speed-btn').textContent = `${state.playbackSpeed.toFixed(state.playbackSpeed % 1 === 0 ? 1 : 2)}x`;
+
+      if (state.activeEngine === 'youtube' && ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === 'function') {
+        try { ytPlayer.setPlaybackRate(state.playbackSpeed); } catch (e) {}
+      } else if (state.activeEngine === 'html5') {
+        htmlAudio.playbackRate = state.playbackSpeed;
+      } else if (state.activeEngine === 'local' && localAudioEl) {
+        localAudioEl.playbackRate = state.playbackSpeed;
+      }
+    }
+
+    function setVolume(val) {
+      state.volume = Number(val);
+      state.isMuted = state.volume === 0;
+      applyAudioVolume();
+      updateVolumeIcons();
+    }
+
+    function toggleMute() {
+      state.isMuted = !state.isMuted;
+      applyAudioVolume();
+      updateVolumeIcons();
+    }
+
+    function applyAudioVolume() {
+      const effectiveVol = state.isMuted ? 0 : state.volume;
+      if (ytReady && ytPlayer && typeof ytPlayer.setVolume === 'function') {
+        try {
+          if (state.isMuted) ytPlayer.mute();
+          else {
+            ytPlayer.unMute();
+            ytPlayer.setVolume(effectiveVol);
+          }
+        } catch (e) {}
+      }
+      htmlAudio.volume = effectiveVol / 100;
+      if (localAudioEl) localAudioEl.volume = effectiveVol / 100;
+    }
+
+    function updateVolumeIcons() {
+      const onSvg = document.getElementById('vol-on-svg');
+      const offSvg = document.getElementById('vol-off-svg');
+      if (state.isMuted || state.volume === 0) {
+        onSvg.classList.add('hidden');
+        offSvg.classList.remove('hidden');
+      } else {
+        onSvg.classList.remove('hidden');
+        offSvg.classList.add('hidden');
+      }
+    }
+
+    /* ==========================================================================
+       PROGRESS BAR & SEEKING
+       ========================================================================== */
+    function bindHtml5AudioEvents() {
+      htmlAudio.addEventListener('ended', handleTrackEnded);
+      htmlAudio.addEventListener('error', () => {
+        if (state.activeEngine === 'html5') {
+          setStreamStatus('Aliran terputus. Mencoba lagu berikutnya...', 'ERROR', 'bg-vermilion');
+        }
+      });
+
+      progressInterval = setInterval(() => {
+        if (state.isSeeking) return;
+        const cur = getCurrentPlaybackTime();
+        const dur = getCurrentPlaybackDuration();
+
+        document.getElementById('time-current').textContent = formatTime(cur);
+        document.getElementById('time-duration').textContent = dur > 0 ? formatTime(dur) : '--:--';
+
+        const seekBar = document.getElementById('seek-bar');
+        if (dur > 0) {
+          seekBar.value = Math.min(100, (cur / dur) * 100);
+        } else {
+          seekBar.value = 0;
+        }
+      }, 400);
+    }
+
+    function getCurrentPlaybackTime() {
+      if (state.activeEngine === 'youtube' && ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+        try { return ytPlayer.getCurrentTime() || 0; } catch (e) { return 0; }
+      }
+      if (state.activeEngine === 'html5') return htmlAudio.currentTime || 0;
+      if (state.activeEngine === 'local' && localAudioEl) return localAudioEl.currentTime || 0;
+      return 0;
+    }
+
+    function getCurrentPlaybackDuration() {
+      if (state.activeEngine === 'youtube' && ytReady && ytPlayer && typeof ytPlayer.getDuration === 'function') {
+        try {
+          const d = ytPlayer.getDuration();
+          if (d && d > 0) return d;
+        } catch (e) {}
+      }
+      if (state.activeEngine === 'html5' && isFinite(htmlAudio.duration) && htmlAudio.duration > 0) {
+        return htmlAudio.duration;
+      }
+      if (state.activeEngine === 'local' && localAudioEl && isFinite(localAudioEl.duration) && localAudioEl.duration > 0) {
+        return localAudioEl.duration;
+      }
+      const track = state.queue[state.currentIndex];
+      return (track && track.duration) || 0;
+    }
+
+    function beginSeek() {
+      state.isSeeking = true;
+    }
+
+    function commitSeek(percent) {
+      const dur = getCurrentPlaybackDuration();
+      if (dur > 0) {
+        const targetSec = (Number(percent) / 100) * dur;
+        seekToSeconds(targetSec);
+      }
+      state.isSeeking = false;
+    }
+
+    function seekToSeconds(sec) {
+      if (state.activeEngine === 'youtube' && ytReady && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+        try { ytPlayer.seekTo(sec, true); } catch (e) {}
+      } else if (state.activeEngine === 'html5') {
+        try { htmlAudio.currentTime = sec; } catch (e) {}
+      } else if (state.activeEngine === 'local' && localAudioEl) {
+        try { localAudioEl.currentTime = sec; } catch (e) {}
+      }
+    }
+
+    /* ==========================================================================
+       WEB AUDIO 5-BAND DSP EQUALIZER & LOCAL FILE LOADER
+       ========================================================================== */
+    function ensureLocalWebAudioPipeline() {
+      if (audioCtx) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      audioCtx = new AudioContextClass();
+      localAudioEl = new Audio();
+      localAudioEl.addEventListener('ended', handleTrackEnded);
+
+      localMediaSource = audioCtx.createMediaElementSource(localAudioEl);
+      preampNode = audioCtx.createGain();
+      preampNode.gain.value = Math.pow(10, state.preampGain / 20);
+
+      const freqs = [60, 230, 910, 3600, 14000];
+      eqFilters = freqs.map((f, i) => {
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = i === 0 ? 'lowshelf' : (i === freqs.length - 1 ? 'highshelf' : 'peaking');
+        filter.frequency.value = f;
+        filter.Q.value = 1.0;
+        filter.gain.value = state.eqGains[i];
+        return filter;
+      });
+
+      analyserNode = audioCtx.createAnalyser();
+      analyserNode.fftSize = 128;
+
+      localMediaSource.connect(preampNode);
+      let prevNode = preampNode;
+      eqFilters.forEach(filter => {
+        prevNode.connect(filter);
+        prevNode = filter;
+      });
+      prevNode.connect(analyserNode);
+      analyserNode.connect(audioCtx.destination);
+    }
+
+    function setPreamp(db) {
+      state.preampGain = Number(db);
+      document.getElementById('preamp-val').textContent = `${state.preampGain > 0 ? '+' : ''}${state.preampGain} dB`;
+      if (preampNode && audioCtx) {
+        preampNode.gain.setTargetAtTime(Math.pow(10, state.preampGain / 20), audioCtx.currentTime, 0.02);
+      }
+    }
+
+    function setEqBand(bandIdx, db) {
+      state.eqGains[bandIdx] = Number(db);
+      document.getElementById(`eq-val-${bandIdx}`).textContent = `${state.eqGains[bandIdx] > 0 ? '+' : ''}${state.eqGains[bandIdx]} dB`;
+      if (eqFilters[bandIdx] && audioCtx) {
+        eqFilters[bandIdx].gain.setTargetAtTime(state.eqGains[bandIdx], audioCtx.currentTime, 0.02);
+      }
+    }
+
+    function applyEqPreset(presetName) {
+      const presets = {
+        flat: { preamp: 0, bands: [0, 0, 0, 0, 0] },
+        bass: { preamp: -1.5, bands: [6, 4, -1, 1, 2] },
+        vocal: { preamp: -1, bands: [-2, 1, 4.5, 3, 1] },
+        pop: { preamp: -1.5, bands: [3.5, 1, -1, 3, 4.5] },
+        lofi: { preamp: 0, bands: [3, 2, 0.5, -3.5, -6] }
+      };
+      const cfg = presets[presetName] || presets.flat;
+      document.getElementById('slider-preamp').value = cfg.preamp;
+      setPreamp(cfg.preamp);
+      cfg.bands.forEach((val, idx) => {
+        document.getElementById(`slider-band-${idx}`).value = val;
+        setEqBand(idx, val);
+      });
+
+      document.querySelectorAll('.eq-preset-btn').forEach(btn => {
+        if (btn.dataset.preset === presetName) {
+          btn.classList.remove('bg-offwhite', 'text-ink');
+          btn.classList.add('bg-ink', 'text-white');
+        } else {
+          btn.classList.add('bg-offwhite', 'text-ink');
+          btn.classList.remove('bg-ink', 'text-white');
+        }
+      });
+    }
+
+    function setupFileDropAndInput() {
+      const fileInput = document.getElementById('local-audio-input');
+      fileInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (files.length === 0) return;
+
+        const startIdx = state.queue.length;
+        files.forEach(file => {
+          const objUrl = URL.createObjectURL(file);
+          const cleanName = file.name.replace(/\.[^/.]+$/, '');
+          state.queue.push({
+            id: `local-${Date.now()}-${Math.random()}`,
+            type: 'local',
+            audioUrl: objUrl,
+            title: cleanName,
+            artist: 'Local Hi-Fi Audio',
+            album: file.type || 'Audio File',
+            artwork: 'https://placehold.co/300x300/1E40AF/FFFFFF?text=HI-FI',
+            duration: 0
+          });
+        });
+
+        renderQueue();
+        playTrackAtIndex(startIdx);
+        showToast(`${files.length} file audio lokal dimuat.`);
+        fileInput.value = '';
+      });
+    }
+
+    /* ==========================================================================
+       REAL-TIME FREQUENCY SPECTRUM VISUALIZER & UI HELPERS
+       ========================================================================== */
+    function initSpectrumVisualizer() {
+      const canvas = document.getElementById('spectrum-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const resizeCanvas = () => {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = Math.max(100, Math.floor(rect.width));
+        canvas.height = Math.max(40, Math.floor(rect.height));
+      };
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const barCount = 32;
+      const freqData = new Uint8Array(64);
+      let phase = 0;
+
+      function renderFrame() {
+        requestAnimationFrame(renderFrame);
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        if (state.activeEngine === 'local' && analyserNode && state.isPlaying) {
+          analyserNode.getByteFrequencyData(freqData);
+        }
+
+        const gap = 3;
+        const barW = Math.max(2, (w - gap * (barCount - 1)) / barCount);
+        phase += state.isPlaying ? 0.14 : 0.02;
+
+        for (let i = 0; i < barCount; i++) {
+          let ratio = 0.08;
+          if (state.isPlaying) {
+            if (state.activeEngine === 'local' && analyserNode) {
+              ratio = Math.max(0.08, (freqData[i] || 0) / 255);
+            } else {
+              const wave1 = Math.sin(phase + i * 0.42) * 0.32;
+              const wave2 = Math.cos(phase * 1.4 - i * 0.25) * 0.24;
+              const envelope = Math.sin((i / barCount) * Math.PI);
+              ratio = Math.min(0.95, Math.max(0.12, (0.45 + wave1 + wave2) * (0.55 + envelope * 0.65)));
+            }
+          }
+
+          const barH = Math.max(4, ratio * (h - 6));
+          const x = i * (barW + gap);
+          const y = h - barH;
+
+          ctx.fillStyle = i % 5 === 0 ? '#1E40AF' : (ratio > 0.62 ? '#F04422' : '#18181B');
+          ctx.beginPath();
+          if (ctx.roundRect) {
+            ctx.roundRect(x, y, barW, barH, 2);
+          } else {
+            ctx.rect(x, y, barW, barH);
+          }
+          ctx.fill();
+        }
+      }
+
+      renderFrame();
+    }
+
+    function updateNowPlayingDeck(track) {
+      document.getElementById('deck-title').textContent = track.title;
+      document.getElementById('deck-artist').textContent = track.artist;
+      document.getElementById('deck-album').textContent = track.album || 'SONORA Audio Stream';
+      document.getElementById('deck-artwork').src = track.artwork;
+
+      document.getElementById('bar-title').textContent = track.title;
+      document.getElementById('bar-artist').textContent = track.artist;
+      document.getElementById('bar-artwork').src = track.artwork;
+    }
+
+    function resetDeckUI() {
+      document.getElementById('deck-title').textContent = 'Pilih lagu untuk mulai memutar';
+      document.getElementById('deck-artist').textContent = 'SONORA Full-Length Audio Engine';
+      document.getElementById('deck-album').textContent = 'Ad-Free Audio-Only Player';
+      document.getElementById('deck-artwork').src = 'https://placehold.co/300x300/F5F2EB/18181B?text=SONORA';
+
+      document.getElementById('bar-title').textContent = 'Belum ada lagu diputar';
+      document.getElementById('bar-artist').textContent = 'Cari lagu untuk mulai memutar';
+      document.getElementById('bar-artwork').src = 'https://placehold.co/120x120/F5F2EB/18181B?text=S//';
+
+      document.getElementById('seek-bar').value = 0;
+      document.getElementById('time-current').textContent = '0:00';
+      document.getElementById('time-duration').textContent = '--:--';
+      updatePlaybackStateUI();
+      setStreamStatus('Audio-Only Mode Aktif (Lagu Penuh & Bebas Iklan)', 'HI-FI', 'bg-emerald-500');
+    }
+
+    function updatePlaybackStateUI() {
+      const playSvg = document.getElementById('play-svg');
+      const pauseSvg = document.getElementById('pause-svg');
+      const vinyl = document.getElementById('vinyl-disc');
+
+      if (state.isPlaying) {
+        playSvg.classList.add('hidden');
+        pauseSvg.classList.remove('hidden');
+        vinyl.classList.remove('vinyl-paused');
+      } else {
+        playSvg.classList.remove('hidden');
+        pauseSvg.classList.add('hidden');
+        vinyl.classList.add('vinyl-paused');
+      }
+      renderQueue();
+    }
+
+    function setStreamStatus(text, tag, dotColorClass) {
+      document.getElementById('stream-status-text').textContent = text;
+      document.getElementById('stream-quality-tag').textContent = tag;
+      document.getElementById('active-engine-pill').textContent = tag;
+      const dot = document.getElementById('stream-dot');
+      dot.className = `w-2.5 h-2.5 rounded-full border border-ink shrink-0 ${dotColorClass}`;
+    }
+
+    function switchStudioTab(tab) {
+      const searchPanel = document.getElementById('panel-search');
+      const eqPanel = document.getElementById('panel-eq');
+      if (tab === 'eq') {
+        searchPanel.classList.add('hidden');
+        eqPanel.classList.remove('hidden');
+      } else {
+        eqPanel.classList.add('hidden');
+        searchPanel.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.mob-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.remove('bg-offwhite', 'text-ink');
+          btn.classList.add('bg-ink', 'text-white');
+        } else {
+          btn.classList.add('bg-offwhite', 'text-ink');
+          btn.classList.remove('bg-ink', 'text-white');
+        }
+      });
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-ivory border-2 border-ink shadow-studio rounded-xl px-3.5 py-2.5 text-xs font-bold text-ink flex items-center gap-2 transition-all';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-vermilion shrink-0"></span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 250);
+      }, 3200);
+    }
+
+    function extractYouTubeVideoId(input) {
+      if (!input || typeof input !== 'string') return null;
+      const trimmed = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|music\.youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+        /[?&]v=([a-zA-Z0-9_-]{11})/
+      ];
+      for (const regex of patterns) {
+        const match = trimmed.match(regex);
+        if (match && match[1]) return match[1];
+      }
+      return null;
+    }
+
+    function cleanTrackQuery(title, artist) {
+      const cleanTitle = (title || '')
+        .replace(/\(feat\.[^)]*\)/gi, '')
+        .replace(/\[feat\.[^\]]*\]/gi, '')
+        .replace(/\(with [^)]*\)/gi, '')
+        .replace(/\s+-\s+Remastered.*$/i, '')
+        .trim();
+      const cleanArtist = (artist || '').split(',')[0].trim();
+      return `${cleanArtist} ${cleanTitle}`.trim();
+    }
+
+    function formatTime(sec) {
+      if (!sec || !isFinite(sec) || sec < 0) return '0:00';
+      const total = Math.floor(sec);
+      const mins = Math.floor(total / 60);
+      const secs = total % 60;
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function fetchWithTimeout(url, timeoutMs = 3500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+  </script>
+</body>
+</html>
